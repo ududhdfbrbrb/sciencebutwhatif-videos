@@ -139,3 +139,6 @@ us|UNITED STATES|#1: 432 Nobel Prizes
 it|ITALY|Shaped like a boot kicking a ball
 nz|NEW ZEALAND|Two big islands in the South Pacific
 gm|THE GAMBIA|A thin river strip almost surrounded by one neighbour
+pl|POLAND|Capital: Warsaw
+hu|HUNGARY|Capital: Budapest
+py|PARAGUAY|Capital: Asunción
