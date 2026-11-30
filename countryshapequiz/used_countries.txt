@@ -136,3 +136,6 @@ ml|MALI|Home of the Great Mosque of Djenne
 de|GERMANY|#3: 118 Nobel Prizes
 gb|UNITED KINGDOM|#2: 145 Nobel Prizes
 us|UNITED STATES|#1: 432 Nobel Prizes
+it|ITALY|Shaped like a boot kicking a ball
+nz|NEW ZEALAND|Two big islands in the South Pacific
+gm|THE GAMBIA|A thin river strip almost surrounded by one neighbour
