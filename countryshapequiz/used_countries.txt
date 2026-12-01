@@ -142,3 +142,6 @@ gm|THE GAMBIA|A thin river strip almost surrounded by one neighbour
 pl|POLAND|Capital: Warsaw
 hu|HUNGARY|Capital: Budapest
 py|PARAGUAY|Capital: Asunción
+fr|FRANCE|Has 12 time zones, the most of any country
+fi|FINLAND|About 3 million saunas for 5.6 million people
+vu|VANUATU|Has an underwater post office for divers

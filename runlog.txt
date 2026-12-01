@@ -87,3 +87,4 @@
 2026-11-30 20:18 whatif: What if you lived on Mercury? -> live 21:00
 2026-11-30 21:16 country: capital pl/hu/py -> live 22:00
 2026-12-01 08:18 whatif: What if trees grew 1 km tall? -> live 09:00
+2026-12-01 09:29 country: crazyfacts fr/fi/vu -> live 10:00
