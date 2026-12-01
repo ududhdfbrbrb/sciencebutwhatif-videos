@@ -93,3 +93,4 @@
 2026-12-01 12:20 whatif: What if you lived on Pluto? -> live 13:00
 2026-12-01 13:40 country: food es/vn/lt -> live 14:00
 2026-12-01 14:30 town: your house key opens the door of whoever is thinking about you most -> live 15:00
+2026-12-01 15:09 gametips: Pokemon GO -> live 16:00
