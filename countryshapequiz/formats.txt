@@ -47,3 +47,4 @@
 2026-12-01 crazyfacts fr/fi/vu
 2026-12-01 food es/vn/lt
 2026-12-01 animals in/by/qa
+2026-12-01 landmark br/ru/ba

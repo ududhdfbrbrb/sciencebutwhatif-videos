@@ -151,3 +151,6 @@ lt|LITHUANIA|Famous for cepelinai
 in|INDIA|National animal: Bengal tiger
 by|BELARUS|National animal: European bison
 qa|QATAR|National animal: Arabian oryx
+br|BRAZIL|Home of Christ the Redeemer
+ru|RUSSIA|Home of Saint Basil's Cathedral
+ba|BOSNIA & HERZEGOVINA|Home of the Stari Most bridge
