@@ -145,3 +145,6 @@ py|PARAGUAY|Capital: Asunción
 fr|FRANCE|Has 12 time zones, the most of any country
 fi|FINLAND|About 3 million saunas for 5.6 million people
 vu|VANUATU|Has an underwater post office for divers
+es|SPAIN|Famous for paella
+vn|VIETNAM|Famous for pho
+lt|LITHUANIA|Famous for cepelinai

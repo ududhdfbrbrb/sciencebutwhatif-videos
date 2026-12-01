@@ -45,3 +45,4 @@
 2026-11-30 shape it/nz/gm
 2026-11-30 capital pl/hu/py
 2026-12-01 crazyfacts fr/fi/vu
+2026-12-01 food es/vn/lt
