@@ -148,3 +148,6 @@ vu|VANUATU|Has an underwater post office for divers
 es|SPAIN|Famous for paella
 vn|VIETNAM|Famous for pho
 lt|LITHUANIA|Famous for cepelinai
+in|INDIA|National animal: Bengal tiger
+by|BELARUS|National animal: European bison
+qa|QATAR|National animal: Arabian oryx
