@@ -154,3 +154,6 @@ qa|QATAR|National animal: Arabian oryx
 br|BRAZIL|Home of Christ the Redeemer
 ru|RUSSIA|Home of Saint Basil's Cathedral
 ba|BOSNIA & HERZEGOVINA|Home of the Stari Most bridge
+us|UNITED STATES|#3: 87 million cattle
+in|INDIA|#2: 195 million cattle
+br|BRAZIL|#1: 238 million cattle
