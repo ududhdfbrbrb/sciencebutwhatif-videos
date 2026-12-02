@@ -104,3 +104,4 @@
 2026-12-02 09:45 country: ranking most cattle us/in/br -> live 10:00
 2026-12-02 10:25 town: your phone rings when someone forgives you -> live 11:00
 2026-12-02 11:08 gametips: League of Legends -> live 12:00
+2026-12-02 12:20 whatif: What if you lived on Europa? -> live 13:00
