@@ -157,3 +157,6 @@ ba|BOSNIA & HERZEGOVINA|Home of the Stari Most bridge
 us|UNITED STATES|#3: 87 million cattle
 in|INDIA|#2: 195 million cattle
 br|BRAZIL|#1: 238 million cattle
+jp|JAPAN|A chain of over 14,000 islands in Asia
+mg|MADAGASCAR|The world's 4th-largest island
+so|SOMALIA|Longest coastline of mainland Africa
