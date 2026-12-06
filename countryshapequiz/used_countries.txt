@@ -160,3 +160,6 @@ br|BRAZIL|#1: 238 million cattle
 jp|JAPAN|A chain of over 14,000 islands in Asia
 mg|MADAGASCAR|The world's 4th-largest island
 so|SOMALIA|Longest coastline of mainland Africa
+eg|EGYPT|Capital: Cairo
+ro|ROMANIA|Capital: Bucharest
+az|AZERBAIJAN|Capital: Baku
