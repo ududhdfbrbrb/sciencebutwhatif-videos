@@ -163,3 +163,6 @@ so|SOMALIA|Longest coastline of mainland Africa
 eg|EGYPT|Capital: Cairo
 ro|ROMANIA|Capital: Bucharest
 az|AZERBAIJAN|Capital: Baku
+nl|NETHERLANDS|About a quarter of this country lies below sea level
+ar|ARGENTINA|The world's first animated feature film was made here
+mn|MONGOLIA|The most sparsely populated country on Earth

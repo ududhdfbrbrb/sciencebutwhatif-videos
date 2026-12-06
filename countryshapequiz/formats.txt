@@ -51,3 +51,4 @@
 2026-12-02 ranking most cattle (FAO 2024 via Our World in Data)
 2026-12-06 shape jp/mg/so
 2026-12-06 capital eg/ro/az
+2026-12-06 crazyfacts nl/ar/mn
