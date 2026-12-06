@@ -107,3 +107,4 @@
 2026-12-02 12:20 whatif: What if you lived on Europa? -> live 13:00
 2026-12-06 12:18 whatif: What if your bones were steel? -> live 13:00
 2026-12-06 13:36 country: shape jp/mg/so -> live 14:00
+2026-12-06 14:24 town: every door knocks a week before someone new moves in -> live 15:00
