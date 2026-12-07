@@ -211,6 +211,9 @@ function makeProp(kind) {
   else if (kind === 'moon') { const m = new THREE.Mesh(new THREE.SphereGeometry(0.6, 20, 16), new THREE.MeshBasicMaterial({ color: 0xf7f1cf })); g.add(m);
     [1.0, 1.35, 1.8].forEach((r, i) => { const h = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), new THREE.MeshBasicMaterial({ color: 0xbfd8ff, transparent: true, opacity: [0.22, 0.12, 0.06][i], depthWrite: false })); g.add(h); }); }
   else if (kind === 'umbrella') { const u = new THREE.Mesh(new THREE.SphereGeometry(0.9, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xdc3c3c)); u.position.y = 1.8; g.add(u); cyl(0.03, 0.03, 1.8, 0x333333, 0, 0.9, 0, g); }
+  else if (kind === 'dog') { const w = 0xf4f2ee; box(1.0, 0.5, 0.5, w, 0, 0.55, 0, g); box(0.5, 0.48, 0.46, w, 0.62, 0.92, 0, g); box(0.22, 0.2, 0.3, w, 0.92, 0.84, 0, g); box(0.08, 0.08, 0.1, 0x111111, 1.04, 0.9, 0, g);
+    box(0.12, 0.3, 0.1, 0x151515, 0.6, 1.12, -0.24, g); box(0.12, 0.3, 0.1, w, 0.6, 1.12, 0.24, g); box(0.06, 0.08, 0.02, 0x111111, 0.86, 1.0, -0.12, g); box(0.06, 0.08, 0.02, 0x111111, 0.86, 1.0, 0.12, g);
+    box(0.1, 0.4, 0.1, w, -0.55, 0.85, 0, g).rotation.z = 0.6; for (const dx of [-0.35, 0.35]) for (const dz of [-0.16, 0.16]) box(0.14, 0.35, 0.14, w, dx, 0.17, dz, g); }
   else if (kind === 'door') { box(1.3, 2.4, 0.15, 0x7a5032, 0, 1.2, 0, g); }
   else { const s = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff0b0 })); s.position.y = 1; g.add(s); const l = new THREE.PointLight(0xffe8a0, 6, 6); l.position.y = 1; g.add(l); }
   return g;
@@ -332,6 +335,7 @@ window.renderAt = (t) => {
   if (B.prop) { const G = prop(B.prop); G.visible = true;
     const off = n ? (n - 1) / 2 * sp + 1.6 : 0; const fw = new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)); G.position.set(ax + right.x * off + fw.x * (n ? 0.8 : 1.2), ay + (n ? 0.6 : 0.4) + Math.sin(tf * 2) * 0.08, az + right.z * off + fw.z * (n ? 0.8 : 1.2));
     G.rotation.y = st.face + Math.sin(tf) * 0.3; G.scale.setScalar(n ? 1.0 : 1.5);
+    if (B.prop === 'dog') { const o2 = n === 1 ? 1.0 : 0; G.position.x = ax + right.x * o2 + fw.x * 1.5; G.position.z = az + right.z * o2 + fw.z * 1.5; G.scale.setScalar(1.15); G.position.y = ay + Math.abs(Math.sin(tf * 5)) * 0.06; G.rotation.y = st.face - Math.PI / 2 + Math.sin(tf * 0.7) * 0.25; G.children[8].rotation.z = 0.6 + Math.sin(tf * 12) * 0.4; }
     if (B.prop === 'moon') { // moon hangs in the sky behind the people, with a soft halo
       G.position.set(ax + right.x * 1.6 - fw.x * 6, ay + 5.6 + Math.sin(tf * 0.8) * 0.05, az + right.z * 1.6 - fw.z * 6); G.scale.setScalar(1.4);
       // optional "moon_color": "#ff9ccf" tints the moon and its halo (default pale yellow / blue halo)

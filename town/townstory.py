@@ -6,7 +6,7 @@ Caption markup inside text: *yellow*  ~cyan~  !red!  ^pink^  (wrap single words 
 A beat whose text is "#MONDAY" (any word after #) shows a big day card ("ON" + word).
 Scenes: lake, square, street, classroom, hallway, bedroom, jetty, kitchen.
 Characters (who): me, ivy, mum, dad, grandad, nan, mayor, teacher, kid, girl, man, woman.
-Props: cat, cake, letter, fish, clock, key, book, phone, ring, bike, moon, umbrella, glow, door.
+Props: cat, cake, letter, fish, clock, key, book, phone, ring, bike, moon, umbrella, glow, door, dog (3D only).
 3D version: town3d.py (same story.json, preferred). Writes video (no audio) and timing json (<out>.json: chunk start times, used for music hits).
 """
 import sys, json, math, re, subprocess, random
