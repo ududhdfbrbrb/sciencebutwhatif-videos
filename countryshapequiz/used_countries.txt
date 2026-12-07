@@ -169,3 +169,6 @@ mn|MONGOLIA|The most sparsely populated country on Earth
 kr|SOUTH KOREA|Famous for bibimbap
 ge|GEORGIA|Famous for khinkali dumplings
 bt|BHUTAN|Famous for ema datshi
+ec|ECUADOR|National animal: the Andean condor
+np|NEPAL|National animal: the cow
+na|NAMIBIA|National animal: the oryx
