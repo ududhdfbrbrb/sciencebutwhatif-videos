@@ -126,3 +126,4 @@
 2026-12-07 17:17 country: landmark th/pt/et -> live 18:00
 2026-12-07 18:26 town: whatever you draw in chalk comes to life until the next rain -> live 19:00
 2026-12-07 19:07 gametips: Subway Surfers -> live 20:00
+2026-12-07 20:18 whatif: What if we could catch lightning? -> live 21:00
