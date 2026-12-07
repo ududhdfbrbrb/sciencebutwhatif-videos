@@ -333,7 +333,9 @@ window.renderAt = (t) => {
     const off = n ? (n - 1) / 2 * sp + 1.6 : 0; const fw = new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)); G.position.set(ax + right.x * off + fw.x * (n ? 0.8 : 1.2), ay + (n ? 0.6 : 0.4) + Math.sin(tf * 2) * 0.08, az + right.z * off + fw.z * (n ? 0.8 : 1.2));
     G.rotation.y = st.face + Math.sin(tf) * 0.3; G.scale.setScalar(n ? 1.0 : 1.5);
     if (B.prop === 'moon') { // moon hangs in the sky behind the people, with a soft halo
-      G.position.set(ax + right.x * 1.6 - fw.x * 6, ay + 5.6 + Math.sin(tf * 0.8) * 0.05, az + right.z * 1.6 - fw.z * 6); G.scale.setScalar(1.4); } }
+      G.position.set(ax + right.x * 1.6 - fw.x * 6, ay + 5.6 + Math.sin(tf * 0.8) * 0.05, az + right.z * 1.6 - fw.z * 6); G.scale.setScalar(1.4);
+      // optional "moon_color": "#ff9ccf" tints the moon and its halo (default pale yellow / blue halo)
+      G.children.forEach((m, i) => m.material.color.set(B.moon_color ? (i ? B.moon_color : new THREE.Color(B.moon_color).lerp(new THREE.Color(0xffffff), 0.35)) : (i ? 0xbfd8ff : 0xf7f1cf))); } }
   // clock: runs unless beat says stopped
   const ct = freeze ? 2.0 : t;
   minG.rotation.z = -ct * 0.6; hourG.rotation.z = -ct * 0.05 - 1.2;
