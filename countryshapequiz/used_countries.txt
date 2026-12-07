@@ -172,3 +172,6 @@ bt|BHUTAN|Famous for ema datshi
 ec|ECUADOR|National animal: the Andean condor
 np|NEPAL|National animal: the cow
 na|NAMIBIA|National animal: the oryx
+th|THAILAND|Home of Wat Arun
+pt|PORTUGAL|Home of the Belem Tower
+et|ETHIOPIA|Home of Lalibela's rock-cut churches

@@ -54,3 +54,4 @@
 2026-12-06 crazyfacts nl/ar/mn
 2026-12-07 food kr/ge/bt
 2026-12-07 animals ec/np/na
+2026-12-07 landmark th/pt/et
