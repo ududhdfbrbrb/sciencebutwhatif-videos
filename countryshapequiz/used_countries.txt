@@ -175,3 +175,6 @@ na|NAMIBIA|National animal: the oryx
 th|THAILAND|Home of Wat Arun
 pt|PORTUGAL|Home of the Belem Tower
 et|ETHIOPIA|Home of Lalibela's rock-cut churches
+it|ITALY|#3: 30 medals at the 2026 Winter Games
+us|USA|#2: 33 medals, 12 of them gold
+no|NORWAY|#1: 41 medals, 18 of them gold
