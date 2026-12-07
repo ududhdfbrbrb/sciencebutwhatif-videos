@@ -52,3 +52,4 @@
 2026-12-06 shape jp/mg/so
 2026-12-06 capital eg/ro/az
 2026-12-06 crazyfacts nl/ar/mn
+2026-12-07 food kr/ge/bt
