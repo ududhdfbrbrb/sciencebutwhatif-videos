@@ -181,3 +181,6 @@ no|NORWAY|#1: 41 medals, 18 of them gold
 cl|CHILE|Over 4,000 km long, but very thin
 se|SWEDEN|Counts about 267,000 islands
 bj|BENIN|Narrow West African strip between Togo and Nigeria
+ie|IRELAND|Capital: Dublin
+ke|KENYA|Capital: Nairobi
+sr|SURINAME|Capital: Paramaribo
