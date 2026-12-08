@@ -178,3 +178,6 @@ et|ETHIOPIA|Home of Lalibela's rock-cut churches
 it|ITALY|#3: 30 medals at the 2026 Winter Games
 us|USA|#2: 33 medals, 12 of them gold
 no|NORWAY|#1: 41 medals, 18 of them gold
+cl|CHILE|Over 4,000 km long, but very thin
+se|SWEDEN|Counts about 267,000 islands
+bj|BENIN|Narrow West African strip between Togo and Nigeria
