@@ -135,3 +135,4 @@
 2026-12-08 12:18 whatif: What if you ran as fast as a cheetah? -> live 13:00
 2026-12-08 13:29 country: capital ie/ke/sr -> live 14:00
 2026-12-08 14:27 town: calling your own number reaches yourself 20 years older -> live 15:00
+2026-12-08 15:09 gametips FAIL Candy Crush: scheduling blocked by permission check, video sent to DJ
