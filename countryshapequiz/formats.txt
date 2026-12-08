@@ -58,3 +58,4 @@
 2026-12-07 ranking most medals Milano Cortina 2026 (theScore final medal table)
 2026-12-08 shape cl/se/bj
 2026-12-08 capital ie/ke/sr
+2026-12-08 crazyfacts ca/id/tm
