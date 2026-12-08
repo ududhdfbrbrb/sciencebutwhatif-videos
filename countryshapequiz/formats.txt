@@ -59,3 +59,4 @@
 2026-12-08 shape cl/se/bj
 2026-12-08 capital ie/ke/sr
 2026-12-08 crazyfacts ca/id/tm
+2026-12-08 food gr/dk/my

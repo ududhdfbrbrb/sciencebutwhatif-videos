@@ -187,3 +187,6 @@ sr|SURINAME|Capital: Paramaribo
 ca|CANADA|Shares the world's longest land border
 id|INDONESIA|It's made of more than 17,000 islands
 tm|TURKMENISTAN|A gas crater here has burned for decades
+gr|GREECE|Famous for moussaka
+dk|DENMARK|Famous for smorrebrod open sandwiches
+my|MALAYSIA|Famous for nasi lemak
