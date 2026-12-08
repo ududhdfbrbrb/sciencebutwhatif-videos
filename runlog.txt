@@ -138,3 +138,4 @@
 2026-12-08 15:09 gametips FAIL Candy Crush: scheduling blocked by permission check, video sent to DJ
 2026-12-08 16:18 whatif: What if you lived on Neptune? -> live 17:00
 2026-12-08 17:38 country: crazyfacts ca/id/tm -> live 18:00
+2026-12-08 18:25 town: river flows backwards when a promise is kept -> live 19:00
