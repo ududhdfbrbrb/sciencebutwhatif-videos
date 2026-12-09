@@ -190,3 +190,6 @@ tm|TURKMENISTAN|A gas crater here has burned for decades
 gr|GREECE|Famous for moussaka
 dk|DENMARK|Famous for smorrebrod open sandwiches
 my|MALAYSIA|Famous for nasi lemak
+ug|UGANDA|National bird: the grey crowned crane
+tt|TRINIDAD & TOBAGO|National bird: the scarlet ibis
+mt|MALTA|National dog: the Pharaoh Hound
