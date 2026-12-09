@@ -193,3 +193,6 @@ my|MALAYSIA|Famous for nasi lemak
 ug|UGANDA|National bird: the grey crowned crane
 tt|TRINIDAD & TOBAGO|National bird: the scarlet ibis
 mt|MALTA|National dog: the Pharaoh Hound
+au|AUSTRALIA|Home of the Sydney Opera House
+tr|TURKEY|Home of the Hagia Sophia
+bo|BOLIVIA|Home of Salar de Uyuni, a giant salt flat

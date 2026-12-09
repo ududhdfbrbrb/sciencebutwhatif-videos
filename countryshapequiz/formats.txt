@@ -61,3 +61,4 @@
 2026-12-08 crazyfacts ca/id/tm
 2026-12-08 food gr/dk/my
 2026-12-09 animals ug/tt/mt
+2026-12-09 landmark au/tr/bo
