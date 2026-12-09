@@ -62,3 +62,4 @@
 2026-12-08 food gr/dk/my
 2026-12-09 animals ug/tt/mt
 2026-12-09 landmark au/tr/bo
+2026-12-09 ranking most skyscrapers (CTBUH 150 m+, via Wikipedia June 2026)
