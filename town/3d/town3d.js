@@ -214,6 +214,12 @@ function makeProp(kind) {
   else if (kind === 'dog') { const w = 0xf4f2ee; box(1.0, 0.5, 0.5, w, 0, 0.55, 0, g); box(0.5, 0.48, 0.46, w, 0.62, 0.92, 0, g); box(0.22, 0.2, 0.3, w, 0.92, 0.84, 0, g); box(0.08, 0.08, 0.1, 0x111111, 1.04, 0.9, 0, g);
     box(0.12, 0.3, 0.1, 0x151515, 0.6, 1.12, -0.24, g); box(0.12, 0.3, 0.1, w, 0.6, 1.12, 0.24, g); box(0.06, 0.08, 0.02, 0x111111, 0.86, 1.0, -0.12, g); box(0.06, 0.08, 0.02, 0x111111, 0.86, 1.0, 0.12, g);
     box(0.1, 0.4, 0.1, w, -0.55, 0.85, 0, g).rotation.z = 0.6; for (const dx of [-0.35, 0.35]) for (const dz of [-0.16, 0.16]) box(0.14, 0.35, 0.14, w, dx, 0.17, dz, g); }
+  else if (kind === 'lights') { // string of Christmas lights; beat key "blink" = blinks per second (default 1)
+    const cols = [0xff3c3c, 0x3cff6e, 0xffd23c, 0x50a0ff, 0xff78d2]; const pts = [];
+    for (let i = 0; i < 15; i++) { const x = -2.8 + i * 0.4; const y = 2.6 - 0.35 * Math.cos((x / 2.8) * Math.PI / 2) ** 0 + 0.35 * (x / 2.8) ** 2; pts.push(new THREE.Vector3(x, y, 0));
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ color: cols[i % 5] })); b.position.set(x, y - 0.12, 0); b.userData.c = cols[i % 5]; g.add(b); }
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x1a3a1a })); g.add(ln);
+    const l = new THREE.PointLight(0xffe0b0, 4, 7); l.position.y = 2.2; g.add(l); }
   else if (kind === 'door') { box(1.3, 2.4, 0.15, 0x7a5032, 0, 1.2, 0, g); }
   else { const s = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff0b0 })); s.position.y = 1; g.add(s); const l = new THREE.PointLight(0xffe8a0, 6, 6); l.position.y = 1; g.add(l); }
   return g;
@@ -336,6 +342,8 @@ window.renderAt = (t) => {
     const off = n ? (n - 1) / 2 * sp + 1.6 : 0; const fw = new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)); G.position.set(ax + right.x * off + fw.x * (n ? 0.8 : 1.2), ay + (n ? 0.6 : 0.4) + Math.sin(tf * 2) * 0.08, az + right.z * off + fw.z * (n ? 0.8 : 1.2));
     G.rotation.y = st.face + Math.sin(tf) * 0.3; G.scale.setScalar(n ? 1.0 : 1.5);
     if (B.prop === 'dog') { const o2 = n === 1 ? 1.0 : 0; G.position.x = ax + right.x * o2 + fw.x * 1.5; G.position.z = az + right.z * o2 + fw.z * 1.5; G.scale.setScalar(1.15); G.position.y = ay + Math.abs(Math.sin(tf * 5)) * 0.06; G.rotation.y = st.face - Math.PI / 2 + Math.sin(tf * 0.7) * 0.25; G.children[8].rotation.z = 0.6 + Math.sin(tf * 12) * 0.4; }
+    if (B.prop === 'lights') { G.position.set(ax + right.x * 0 - fw.x * 1.2, ay + 0.2, az + right.z * 0 - fw.z * 1.2); G.rotation.y = st.face; G.scale.setScalar(1.0);
+      const sp2 = B.blink || 1; const solid = sp2 >= 99; G.children.forEach((m, i) => { if (!m.userData.c) return; const on = solid || Math.sin(tf * sp2 * Math.PI * 2 + i * 1.7) > -0.2; m.material.color.set(on ? m.userData.c : 0x222222); if (solid) m.material.color.set(0xffffff); }); }
     if (B.prop === 'moon') { // moon hangs in the sky behind the people, with a soft halo
       G.position.set(ax + right.x * 1.6 - fw.x * 6, ay + 5.6 + Math.sin(tf * 0.8) * 0.05, az + right.z * 1.6 - fw.z * 6); G.scale.setScalar(1.4);
       // optional "moon_color": "#ff9ccf" tints the moon and its halo (default pale yellow / blue halo)
