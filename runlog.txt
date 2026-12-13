@@ -163,3 +163,4 @@
 2026-12-13 17:50 country: capital co/hr/bf -> live 18:00
 2026-12-13 18:26 town: Christmas lights blink faster the closer someone is to coming home -> live 19:00
 2026-12-13 19:08 gametips: Clash Royale -> live 20:00
+2026-12-13 20:18 whatif: What if you could echolocate like a bat? -> live 21:00
