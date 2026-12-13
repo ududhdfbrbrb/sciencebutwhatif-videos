@@ -205,3 +205,6 @@ kz|KAZAKHSTAN|Hint: world's largest landlocked country
 co|COLOMBIA|Capital: Bogota
 hr|CROATIA|Capital: Zagreb
 bf|BURKINA FASO|Capital: Ouagadougou
+za|SOUTH AFRICA|This country has THREE capital cities
+sa|SAUDI ARABIA|Biggest country with no permanent rivers
+ls|LESOTHO|Even its LOWEST point is 1,400 m high
