@@ -199,3 +199,6 @@ bo|BOLIVIA|Home of Salar de Uyuni, a giant salt flat
 in|INDIA|#3: 436 skyscrapers over 150 m
 us|UNITED STATES|#2: 934 skyscrapers over 150 m
 cn|CHINA|#1: 3,568 skyscrapers over 150 m
+mx|MEXICO|Hint: home of the Chichen Itza ruins
+ph|PHILIPPINES|Hint: made of over 7,600 islands
+kz|KAZAKHSTAN|Hint: world's largest landlocked country
