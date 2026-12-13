@@ -6,7 +6,7 @@ Same story.json as townstory.py (see its docstring). Extra beat keys: "cam": in|
 "freeze": true (time freezes without mentioning the clock), "freeze_except": ["me"] (who keeps moving),
 "mood": "scared" or {"me":"scared","ivy":"creepy"} (faces: smile, neutral, scared, surprised, sad, laugh, creepy),
 "pose": "walk" or {"me":"scared"} (poses: idle, walk, scared, laugh, point, wave, shrug, hug), "focus": who the
-"close" camera frames, "night": true, "moon_color": "#ff9ccf" (tints the moon prop). Without mood/pose, faces and poses are guessed from the caption words
+"close" camera frames, "night": true, "snow": true (falling snow overlay; a number 0-1 = lighter), "moon_color": "#ff9ccf" (tints the moon prop). Without mood/pose, faces and poses are guessed from the caption words
 (scared/afraid -> scared face + arms up stepping back, laughed -> laugh, whispered -> creepy, ...), and positions
 shift a little per beat so shots differ. Scenes: lake, jetty, square, street,
 classroom, kitchen, bedroom, hallway. Render speed is roughly 3-5 frames/s, so an 80 s story takes ~10 min:
@@ -17,6 +17,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import townstory as ts
 W, H, FPS = ts.W, ts.H, ts.FPS
 D3 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '3d')
+
+_FL = None
+def snow(img, t, amount=True):
+    """Falling snowflakes overlay (beat key "snow": true, or a number 0-1 for lighter snow)."""
+    global _FL
+    import random as _r
+    from PIL import ImageDraw
+    if _FL is None:
+        rr = _r.Random(7); _FL = [(rr.uniform(0, W), rr.uniform(0, H), rr.uniform(3, 9), rr.uniform(60, 160), rr.uniform(0, 6.28)) for _ in range(220)]
+    n = len(_FL) if amount is True else int(len(_FL) * float(amount))
+    o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+    for x0, y0, r, v, ph in _FL[:n]:
+        y = (y0 + v * t) % (H + 40) - 20; x = (x0 + 30 * math.sin(t * 0.8 + ph)) % W
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, int(120 + r * 14)))
+    img.alpha_composite(o)
 
 def main():
     sp, out = sys.argv[1], sys.argv[2]
@@ -45,6 +60,7 @@ def main():
         img = img3.resize((W, H), Image.LANCZOS)
         if b.get('gray'): img = Image.merge('RGBA', (*[img.convert('L')] * 3, img.split()[3]))
         if b.get('freeze') or b.get('clock_stopped'): img.alpha_composite(Image.new('RGBA', (W, H), (150, 190, 255, 38)))
+        if b.get('snow'): snow(img, t, b.get('snow'))
         if b.get('tint'): img.alpha_composite(Image.new('RGBA', (W, H), tuple(b['tint']) + (90,)))
         if cur['day']:
             img.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, 90))); ts.draw_daycard(img, cur['day'], t - cur['start'])
