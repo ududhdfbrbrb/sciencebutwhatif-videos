@@ -202,3 +202,6 @@ cn|CHINA|#1: 3,568 skyscrapers over 150 m
 mx|MEXICO|Hint: home of the Chichen Itza ruins
 ph|PHILIPPINES|Hint: made of over 7,600 islands
 kz|KAZAKHSTAN|Hint: world's largest landlocked country
+co|COLOMBIA|Capital: Bogota
+hr|CROATIA|Capital: Zagreb
+bf|BURKINA FASO|Capital: Ouagadougou
