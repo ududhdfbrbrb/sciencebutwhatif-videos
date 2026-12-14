@@ -214,3 +214,6 @@ uz|UZBEKISTAN|Famous for plov
 tz|TANZANIA|National animal: the giraffe
 pa|PANAMA|National bird: the harpy eagle
 pg|PAPUA NEW GUINEA|National bird: the bird-of-paradise
+ae|UAE|Home of the Burj Khalifa
+is|ICELAND|Home of the Blue Lagoon
+la|LAOS|Home of the Plain of Jars
