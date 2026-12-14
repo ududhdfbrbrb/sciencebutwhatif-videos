@@ -211,3 +211,6 @@ ls|LESOTHO|Even its LOWEST point is 1,400 m high
 ch|SWITZERLAND|Famous for fondue
 ma|MOROCCO|Famous for tagine
 uz|UZBEKISTAN|Famous for plov
+tz|TANZANIA|National animal: the giraffe
+pa|PANAMA|National bird: the harpy eagle
+pg|PAPUA NEW GUINEA|National bird: the bird-of-paradise
