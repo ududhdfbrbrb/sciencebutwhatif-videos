@@ -221,6 +221,14 @@ function makeProp(kind) {
     const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x1a3a1a })); g.add(ln);
     const l = new THREE.PointLight(0xffe0b0, 4, 7); l.position.y = 2.2; g.add(l); }
   else if (kind === 'door') { box(1.3, 2.4, 0.15, 0x7a5032, 0, 1.2, 0, g); }
+  else if (kind === 'snowman') { // three snowballs, coal eyes and buttons, carrot nose, red scarf, stick arms
+    const sw = mat(0xf8fbff, { roughness: 0.9 });
+    [[0.55, 0.5], [0.4, 1.3], [0.3, 1.95]].forEach(([r, y]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), sw); m.position.y = y; m.castShadow = true; g.add(m); });
+    for (const dz of [-0.11, 0.11]) box(0.07, 0.07, 0.07, 0x111111, 0.26, 2.03, dz, g);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.3, 8), mat(0xff8a1e)); nose.rotation.z = -Math.PI / 2; nose.position.set(0.42, 1.95, 0); g.add(nose);
+    for (const y of [1.15, 1.35, 1.55]) box(0.07, 0.07, 0.07, 0x111111, 0.39, y, 0, g);
+    cyl(0.33, 0.33, 0.12, 0xd03030, 0, 1.68, 0, g); box(0.1, 0.45, 0.14, 0xd03030, 0.25, 1.45, 0.18, g);
+    for (const s of [-1, 1]) box(0.05, 0.05, 0.8, 0x5a3a22, 0, 1.45, s * 0.7, g).rotation.x = s * 0.5; }
   else { const s = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff0b0 })); s.position.y = 1; g.add(s); const l = new THREE.PointLight(0xffe8a0, 6, 6); l.position.y = 1; g.add(l); }
   return g;
 }
@@ -342,6 +350,7 @@ window.renderAt = (t) => {
     const off = n ? (n - 1) / 2 * sp + 1.6 : 0; const fw = new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)); G.position.set(ax + right.x * off + fw.x * (n ? 0.8 : 1.2), ay + (n ? 0.6 : 0.4) + Math.sin(tf * 2) * 0.08, az + right.z * off + fw.z * (n ? 0.8 : 1.2));
     G.rotation.y = st.face + Math.sin(tf) * 0.3; G.scale.setScalar(n ? 1.0 : 1.5);
     if (B.prop === 'dog') { const o2 = n === 1 ? 1.0 : 0; G.position.x = ax + right.x * o2 + fw.x * 1.5; G.position.z = az + right.z * o2 + fw.z * 1.5; G.scale.setScalar(1.15); G.position.y = ay + Math.abs(Math.sin(tf * 5)) * 0.06; G.rotation.y = st.face - Math.PI / 2 + Math.sin(tf * 0.7) * 0.25; G.children[8].rotation.z = 0.6 + Math.sin(tf * 12) * 0.4; }
+    if (B.prop === 'snowman') { const o3 = n ? (n - 1) / 2 * sp + 1.15 : 0; G.position.x = ax + right.x * o3 + fw.x * 0.9; G.position.z = az + right.z * o3 + fw.z * 0.9; G.position.y = ay; G.scale.setScalar(n ? 1.05 : 1.4); G.rotation.y = st.face - Math.PI / 2 + (B.snowman_turn || 0); }
     if (B.prop === 'lights') { G.position.set(ax + right.x * 0 - fw.x * 1.2, ay + 0.2, az + right.z * 0 - fw.z * 1.2); G.rotation.y = st.face; G.scale.setScalar(1.0);
       const sp2 = B.blink || 1; const solid = sp2 >= 99; G.children.forEach((m, i) => { if (!m.userData.c) return; const on = solid || Math.sin(tf * sp2 * Math.PI * 2 + i * 1.7) > -0.2; m.material.color.set(on ? m.userData.c : 0x222222); if (solid) m.material.color.set(0xffffff); }); }
     if (B.prop === 'moon') { // moon hangs in the sky behind the people, with a soft halo
