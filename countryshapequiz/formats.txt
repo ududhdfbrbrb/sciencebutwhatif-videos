@@ -66,3 +66,4 @@
 2026-12-13 shape mx/ph/kz
 2026-12-13 capital co/hr/bf
 2026-12-13 crazyfacts za/sa/ls
+2026-12-14 food ch/ma/uz

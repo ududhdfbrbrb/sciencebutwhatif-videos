@@ -208,3 +208,6 @@ bf|BURKINA FASO|Capital: Ouagadougou
 za|SOUTH AFRICA|This country has THREE capital cities
 sa|SAUDI ARABIA|Biggest country with no permanent rivers
 ls|LESOTHO|Even its LOWEST point is 1,400 m high
+ch|SWITZERLAND|Famous for fondue
+ma|MOROCCO|Famous for tagine
+uz|UZBEKISTAN|Famous for plov
