@@ -193,6 +193,12 @@ function makePerson(key) {
 function person(key) { return people[key] || (people[key] = makePerson(key)); }
 
 // ---------- props
+// ---------- fallen stars: prop 'star' (one), or beat key "stars": n (ring of n glowing stars on the ground; "star_fall": true drops them in)
+function makeStar(r) { const sh = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? 0.23 : 0.5; sh[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q * r, Math.sin(a) * q * r); } sh.closePath();
+  const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.14 * r, bevelEnabled: true, bevelSize: 0.04 * r, bevelThickness: 0.04 * r, bevelSegments: 2 }), new THREE.MeshStandardMaterial({ color: 0xffe060, emissive: 0xffc830, emissiveIntensity: 0.75, roughness: 0.4 })); g.add(m);
+  [0.62, 0.9].forEach((q, i) => g.add(new THREE.Mesh(new THREE.SphereGeometry(q * r, 18, 14), new THREE.MeshBasicMaterial({ color: 0xffe690, transparent: true, opacity: [0.16, 0.08][i], depthWrite: false }))));
+  return g; }
+const ring = []; const ringLight = new THREE.PointLight(0xffd870, 0, 14); scene.add(ringLight);
 const props = {};
 function makeProp(kind) {
   const g = new THREE.Group(); scene.add(g);
@@ -225,6 +231,7 @@ function makeProp(kind) {
     box(0.2, 0.85, 1.0, rb, 0, 0.42, 0, g); box(1.0, 0.85, 0.2, rb, 0, 0.42, 0, g);
     for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.055, 8, 20), mat(rb)); l.position.set(s * 0.18, 0.98, 0); l.rotation.z = s * 0.4; l.scale.x = 1.3; g.add(l); }
     const tg = box(0.3, 0.2, 0.02, 0xffffff, 0.28, 0.5, 0.52, g); tg.rotation.z = -0.2; }
+  else if (kind === 'star') g.add(makeStar(1.0));
   else if (kind === 'door') { box(1.3, 2.4, 0.15, 0x7a5032, 0, 1.2, 0, g); }
   else if (kind === 'snowman') { // three snowballs, coal eyes and buttons, carrot nose, red scarf, stick arms
     const sw = mat(0xf8fbff, { roughness: 0.9 });
@@ -362,13 +369,21 @@ window.renderAt = (t) => {
     if (B.prop === 'gift') { const o4 = n === 1 ? 0.85 : 0; const z4 = n > 1 ? 1.9 : (n ? 1.1 : 0.4); const sh = B.gift_shake ? Math.sin(tf * 38) * 0.02 : 0;
       G.position.set(ax + right.x * (o4 + sh) + fw.x * z4, ay + (B.gift_float ? 0.4 + lt * 0.9 : 0), az + right.z * (o4 + sh) + fw.z * z4); G.scale.setScalar(n ? 0.85 : 1.6); G.rotation.y = st.face + 0.35 + (B.gift_float ? tf * 0.8 : 0); }
     if (B.prop === 'gift' && B.gift_carry && n === 1) { const q = people[who[0]].g.position; G.position.set(q.x + fw.x * 0.95, q.y + 1.0 + Math.sin(tf * 6) * 0.03, q.z + fw.z * 0.95); G.scale.setScalar(0.75); G.rotation.y = st.face; }
+    if (B.prop === 'star') { const d = B.star_fall ? Math.max(0, 1 - lt / 0.6) : 0; const o5 = n === 1 ? 0.85 : 0; G.position.set(ax + right.x * (o5 + d * 4) + fw.x * (n > 1 ? 2.0 : 1.2), ay + 0.6 + d * 9 + Math.sin(tf * 2) * 0.06, az + right.z * (o5 + d * 4) + fw.z * (n > 1 ? 2.0 : 1.2)); G.rotation.set(0, st.face + Math.sin(tf) * 0.35, d * 5); G.scale.setScalar(n ? 1.25 : 2); }
     if (B.prop === 'snowman') { const o3 = n ? (n - 1) / 2 * sp + 1.15 : 0; G.position.x = ax + right.x * o3 + fw.x * 0.9; G.position.z = az + right.z * o3 + fw.z * 0.9; G.position.y = ay; G.scale.setScalar(n ? 1.05 : 1.4); G.rotation.y = st.face - Math.PI / 2 + (B.snowman_turn || 0); }
+    if (B.prop === 'snowman') { const arm = G.children[G.children.length - 1]; arm.rotation.x = 0.5 - (B.snowman_wave ? 0.95 + Math.sin(tf * 8) * 0.3 : 0); arm.position.y = B.snowman_wave ? 1.65 : 1.45; }
     if (B.prop === 'lights') { G.position.set(ax + right.x * 0 - fw.x * 1.2, ay + 0.2, az + right.z * 0 - fw.z * 1.2); G.rotation.y = st.face; G.scale.setScalar(1.0);
       const sp2 = B.blink || 1; const solid = sp2 >= 99; G.children.forEach((m, i) => { if (!m.userData.c) return; const on = solid || Math.sin(tf * sp2 * Math.PI * 2 + i * 1.7) > -0.2; m.material.color.set(on ? m.userData.c : 0x222222); if (solid) m.material.color.set(0xffffff); }); }
     if (B.prop === 'moon') { // moon hangs in the sky behind the people, with a soft halo
       G.position.set(ax + right.x * 1.6 - fw.x * 6, ay + 5.6 + Math.sin(tf * 0.8) * 0.05, az + right.z * 1.6 - fw.z * 6); G.scale.setScalar(1.4);
       // optional "moon_color": "#ff9ccf" tints the moon and its halo (default pale yellow / blue halo)
       G.children.forEach((m, i) => m.material.color.set(B.moon_color ? (i ? B.moon_color : new THREE.Color(B.moon_color).lerp(new THREE.Color(0xffffff), 0.35)) : (i ? 0xbfd8ff : 0xf7f1cf))); } }
+  // ring of fallen stars around the stage (or around the snowman when nobody else is there)
+  const ns = B.stars || 0; while (ring.length < ns) { const q = makeStar(0.8); scene.add(q); ring.push(q); }
+  ring.forEach((q, i) => { q.visible = i < ns; if (i >= ns) return; const few = ns <= 3, a = few ? Math.PI / 2 + (i - (ns - 1) / 2) * 0.75 : i / ns * Math.PI * 2 + 0.35, R = few ? 2.1 : n ? 1.7 + (i % 3) * 0.45 : 2.2;
+    const u = Math.cos(a) * R, v = Math.sin(a) * R * 0.75 + 0.4; const d = B.star_fall ? Math.max(0, 1 - Math.max(0, lt - (i % 6) * 0.18) / 0.55) : 0;
+    q.position.set(ax + right.x * (u + d * 4) + fwd0.x * v, ay + 0.45 + d * 9 + Math.sin(tf * 2 + i) * 0.05, az + right.z * (u + d * 4) + fwd0.z * v); q.rotation.set(0, st.face + Math.sin(tf + i) * 0.35, d * 5); });
+  const lit = ns || (B.prop === 'star' ? 1 : 0); ringLight.intensity = lit ? 22 + 2 * Math.sin(tf * 3) : 0; ringLight.position.set(ax + fwd0.x * 2.6, ay + 2.0, az + fwd0.z * 2.6);
   warm.intensity = B.warm ? 45 : 0; warm.position.set(ax + fwd0.x * 4 - right.x * 1.2, ay + 3.2, az + fwd0.z * 4 - right.z * 1.2);
   // clock: runs unless beat says stopped
   const ct = freeze ? 2.0 : t;
