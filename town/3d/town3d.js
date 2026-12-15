@@ -220,6 +220,11 @@ function makeProp(kind) {
       const b = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ color: cols[i % 5] })); b.position.set(x, y - 0.12, 0); b.userData.c = cols[i % 5]; g.add(b); }
     const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x1a3a1a })); g.add(ln);
     const l = new THREE.PointLight(0xffe0b0, 4, 7); l.position.y = 2.2; g.add(l); }
+  else if (kind === 'gift') { // wrapped present; beat keys "gift_float": true (rises into the sky), "gift_shake": true (wobbles as if someone pulls it)
+    const rb = 0xffd640; box(0.9, 0.7, 0.9, 0xd8304a, 0, 0.35, 0, g); box(0.98, 0.16, 0.98, 0xe84860, 0, 0.74, 0, g);
+    box(0.2, 0.85, 1.0, rb, 0, 0.42, 0, g); box(1.0, 0.85, 0.2, rb, 0, 0.42, 0, g);
+    for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.055, 8, 20), mat(rb)); l.position.set(s * 0.18, 0.98, 0); l.rotation.z = s * 0.4; l.scale.x = 1.3; g.add(l); }
+    const tg = box(0.3, 0.2, 0.02, 0xffffff, 0.28, 0.5, 0.52, g); tg.rotation.z = -0.2; }
   else if (kind === 'door') { box(1.3, 2.4, 0.15, 0x7a5032, 0, 1.2, 0, g); }
   else if (kind === 'snowman') { // three snowballs, coal eyes and buttons, carrot nose, red scarf, stick arms
     const sw = mat(0xf8fbff, { roughness: 0.9 });
@@ -232,6 +237,7 @@ function makeProp(kind) {
   else { const s = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff0b0 })); s.position.y = 1; g.add(s); const l = new THREE.PointLight(0xffe8a0, 6, 6); l.position.y = 1; g.add(l); }
   return g;
 }
+const warm = new THREE.PointLight(0xffd9a0, 0, 16); scene.add(warm); // beat key "warm": true lights people softly in night scenes
 function prop(kind) { return props[kind] || (props[kind] = makeProp(kind)); }
 
 // ---------- rain clouds ("rain": ["kid"] puts a small raining cloud over those people; "rain_small": shrinks it)
@@ -327,6 +333,9 @@ window.renderAt = (t) => {
       P.armR.rotation.set(0, 0, 2.6 + Math.sin(at * 8) * 0.35);
     } else if (pose === 'shrug') {
       P.armL.rotation.set(-0.4, 0, -0.7); P.armR.rotation.set(-0.4, 0, 0.7); P.head.rotation.z = 0.2;
+    } else if (pose === 'carry') { // walks towards the camera holding the gift prop in both arms (use with "gift_carry": true, one person)
+      const wp = Math.min(1, (at - bt.start) / Math.max(0.5, bt.end - bt.start)); dz += -3.2 + 3.4 * wp; off = 0; rot = st.face;
+      const sw = Math.sin(at * 6) * 0.5; P.legL.rotation.x = sw; P.legR.rotation.x = -sw; P.armL.rotation.set(-1.3, 0, 0.1); P.armR.rotation.set(-1.3, 0, -0.1); P.hip.position.y = 1.0 + Math.abs(Math.cos(at * 6)) * 0.05;
     } else if (pose === 'hug' && n === 2) {
       off *= 0.45; P.armL.rotation.set(-1.4, 0, 0.5); P.armR.rotation.set(-1.4, 0, -0.5);
     }
@@ -350,6 +359,9 @@ window.renderAt = (t) => {
     const off = n ? (n - 1) / 2 * sp + 1.6 : 0; const fw = new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)); G.position.set(ax + right.x * off + fw.x * (n ? 0.8 : 1.2), ay + (n ? 0.6 : 0.4) + Math.sin(tf * 2) * 0.08, az + right.z * off + fw.z * (n ? 0.8 : 1.2));
     G.rotation.y = st.face + Math.sin(tf) * 0.3; G.scale.setScalar(n ? 1.0 : 1.5);
     if (B.prop === 'dog') { const o2 = n === 1 ? 1.0 : 0; G.position.x = ax + right.x * o2 + fw.x * 1.5; G.position.z = az + right.z * o2 + fw.z * 1.5; G.scale.setScalar(1.15); G.position.y = ay + Math.abs(Math.sin(tf * 5)) * 0.06; G.rotation.y = st.face - Math.PI / 2 + Math.sin(tf * 0.7) * 0.25; G.children[8].rotation.z = 0.6 + Math.sin(tf * 12) * 0.4; }
+    if (B.prop === 'gift') { const o4 = n === 1 ? 0.85 : 0; const z4 = n > 1 ? 1.9 : (n ? 1.1 : 0.4); const sh = B.gift_shake ? Math.sin(tf * 38) * 0.02 : 0;
+      G.position.set(ax + right.x * (o4 + sh) + fw.x * z4, ay + (B.gift_float ? 0.4 + lt * 0.9 : 0), az + right.z * (o4 + sh) + fw.z * z4); G.scale.setScalar(n ? 0.85 : 1.6); G.rotation.y = st.face + 0.35 + (B.gift_float ? tf * 0.8 : 0); }
+    if (B.prop === 'gift' && B.gift_carry && n === 1) { const q = people[who[0]].g.position; G.position.set(q.x + fw.x * 0.95, q.y + 1.0 + Math.sin(tf * 6) * 0.03, q.z + fw.z * 0.95); G.scale.setScalar(0.75); G.rotation.y = st.face; }
     if (B.prop === 'snowman') { const o3 = n ? (n - 1) / 2 * sp + 1.15 : 0; G.position.x = ax + right.x * o3 + fw.x * 0.9; G.position.z = az + right.z * o3 + fw.z * 0.9; G.position.y = ay; G.scale.setScalar(n ? 1.05 : 1.4); G.rotation.y = st.face - Math.PI / 2 + (B.snowman_turn || 0); }
     if (B.prop === 'lights') { G.position.set(ax + right.x * 0 - fw.x * 1.2, ay + 0.2, az + right.z * 0 - fw.z * 1.2); G.rotation.y = st.face; G.scale.setScalar(1.0);
       const sp2 = B.blink || 1; const solid = sp2 >= 99; G.children.forEach((m, i) => { if (!m.userData.c) return; const on = solid || Math.sin(tf * sp2 * Math.PI * 2 + i * 1.7) > -0.2; m.material.color.set(on ? m.userData.c : 0x222222); if (solid) m.material.color.set(0xffffff); }); }
@@ -357,6 +369,7 @@ window.renderAt = (t) => {
       G.position.set(ax + right.x * 1.6 - fw.x * 6, ay + 5.6 + Math.sin(tf * 0.8) * 0.05, az + right.z * 1.6 - fw.z * 6); G.scale.setScalar(1.4);
       // optional "moon_color": "#ff9ccf" tints the moon and its halo (default pale yellow / blue halo)
       G.children.forEach((m, i) => m.material.color.set(B.moon_color ? (i ? B.moon_color : new THREE.Color(B.moon_color).lerp(new THREE.Color(0xffffff), 0.35)) : (i ? 0xbfd8ff : 0xf7f1cf))); } }
+  warm.intensity = B.warm ? 45 : 0; warm.position.set(ax + fwd0.x * 4 - right.x * 1.2, ay + 3.2, az + fwd0.z * 4 - right.z * 1.2);
   // clock: runs unless beat says stopped
   const ct = freeze ? 2.0 : t;
   minG.rotation.z = -ct * 0.6; hourG.rotation.z = -ct * 0.05 - 1.2;
