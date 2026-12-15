@@ -226,3 +226,6 @@ er|ERITREA|Hint: became independent from Ethiopia in 1993
 be|BELGIUM|Capital: Brussels
 pe|PERU|Capital: Lima
 tj|TAJIKISTAN|Capital: Dushanbe
+jm|JAMAICA|Its flag has no red, no white and no blue
+zw|ZIMBABWE|It printed a 100 trillion dollar banknote
+md|MOLDOVA|One wine cellar here fills 55 km of tunnels
