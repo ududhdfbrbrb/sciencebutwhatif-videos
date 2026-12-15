@@ -223,3 +223,6 @@ cn|CHINA|#1: 520.6 gigawatts of wind power
 lk|SRI LANKA|Hint: a teardrop-shaped island near India
 cr|COSTA RICA|Hint: it abolished its army in 1948
 er|ERITREA|Hint: became independent from Ethiopia in 1993
+be|BELGIUM|Capital: Brussels
+pe|PERU|Capital: Lima
+tj|TAJIKISTAN|Capital: Dushanbe

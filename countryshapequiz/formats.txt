@@ -71,3 +71,4 @@
 2026-12-14 landmark ae/is/la
 2026-12-14 ranking most wind power (installed capacity end 2024, REN21 GSR 2025)
 2026-12-15 shape lk/cr/er
+2026-12-15 capital be/pe/tj
