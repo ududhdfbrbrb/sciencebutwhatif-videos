@@ -363,8 +363,8 @@ window.renderAt = (t) => {
   // props
   for (const k in props) props[k].visible = false;
   if (B.prop) { const G = prop(B.prop); G.visible = true;
-    const off = n ? (n - 1) / 2 * sp + 1.6 : 0; const fw = new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)); G.position.set(ax + right.x * off + fw.x * (n ? 0.8 : 1.2), ay + (n ? 0.6 : 0.4) + Math.sin(tf * 2) * 0.08, az + right.z * off + fw.z * (n ? 0.8 : 1.2));
-    G.rotation.y = st.face + Math.sin(tf) * 0.3; G.scale.setScalar(n ? 1.0 : 1.5);
+    const off = B.prop_x != null ? B.prop_x : (n ? (n - 1) / 2 * sp + 1.6 : 0); const fw = new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)); G.position.set(ax + right.x * off + fw.x * (n ? 0.8 : 1.2), ay + (n ? 0.6 : 0.4) + Math.sin(tf * 2) * 0.08, az + right.z * off + fw.z * (n ? 0.8 : 1.2));
+    G.rotation.y = st.face + Math.sin(tf) * 0.3; G.scale.setScalar(n ? 1.0 : 1.5); if (B.prop_z != null) { G.position.x += fw.x * B.prop_z; G.position.z += fw.z * B.prop_z; } if (B.prop_y != null) G.position.y += B.prop_y;
     if (B.prop === 'dog') { const o2 = n === 1 ? 1.0 : 0; G.position.x = ax + right.x * o2 + fw.x * 1.5; G.position.z = az + right.z * o2 + fw.z * 1.5; G.scale.setScalar(1.15); G.position.y = ay + Math.abs(Math.sin(tf * 5)) * 0.06; G.rotation.y = st.face - Math.PI / 2 + Math.sin(tf * 0.7) * 0.25; G.children[8].rotation.z = 0.6 + Math.sin(tf * 12) * 0.4; }
     if (B.prop === 'gift') { const o4 = n === 1 ? 0.85 : 0; const z4 = n > 1 ? 1.9 : (n ? 1.1 : 0.4); const sh = B.gift_shake ? Math.sin(tf * 38) * 0.02 : 0;
       G.position.set(ax + right.x * (o4 + sh) + fw.x * z4, ay + (B.gift_float ? 0.4 + lt * 0.9 : 0), az + right.z * (o4 + sh) + fw.z * z4); G.scale.setScalar(n ? 0.85 : 1.6); G.rotation.y = st.face + 0.35 + (B.gift_float ? tf * 0.8 : 0); }
