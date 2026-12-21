@@ -198,3 +198,4 @@
 2026-12-20 18:26 town FAIL upload refused: iHatePosting workspace needs a plan (breath spells what you really want; video sent to DJ)
 2026-12-20 22:26 town FAIL upload refused: iHatePosting workspace needs a plan (cat says one sentence on your birthday; video sent to DJ)
 2026-12-21 08:19 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had a giraffe neck?; video sent to DJ)
+2026-12-21 09:24 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (animals pl/ve/hn; video sent to DJ)
