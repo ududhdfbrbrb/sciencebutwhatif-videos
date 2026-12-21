@@ -105,7 +105,7 @@ const fountain = cyl(2.2, 2.4, 0.7, 0xd8d2c6, -8, 0.35, 55); cyl(1.9, 1.9, 0.05,
 // ---------- interiors (far away at x=-200 .. ) each room 12x12
 function room(ox, oz, wall, floor, ceilingLight = true) {
   const g = new THREE.Group(); g.position.set(ox, 0, oz); scene.add(g);
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), mat(floor)); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.add(f);
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), mat(floor)); f.rotation.x = -Math.PI / 2; f.position.y = 0.05; f.receiveShadow = true; g.add(f); // above the grass plane (no flicker)
   box(14, 7, 0.3, wall, 0, 3.5, -7, g); box(0.3, 7, 14, wall, -7, 3.5, 0, g); box(0.3, 7, 14, wall, 7, 3.5, 0, g);
   box(14, 0.3, 14, 0xf2f2f2, 0, 7, 0, g); return g;
 }
@@ -199,6 +199,14 @@ function makeStar(r) { const sh = new THREE.Shape(); for (let i = 0; i < 10; i++
   [0.62, 0.9].forEach((q, i) => g.add(new THREE.Mesh(new THREE.SphereGeometry(q * r, 18, 14), new THREE.MeshBasicMaterial({ color: 0xffe690, transparent: true, opacity: [0.16, 0.08][i], depthWrite: false }))));
   return g; }
 const ring = []; const ringLight = new THREE.PointLight(0xffd870, 0, 14); scene.add(ringLight);
+// ---------- cake slices floating above the heads: beat keys "slices": n (row of n), the last one glows gold unless "slices_extra": false; "slices_pop": seconds until the extra one pops in
+const sliceRow = [];
+function makeSlice() { const g = new THREE.Group(), sh = new THREE.Shape(); sh.moveTo(-0.5, 0); sh.lineTo(0.42, 0.3); sh.lineTo(0.42, -0.3); sh.closePath();
+  const lay = (h, y, c) => { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 })); m.rotation.x = -Math.PI / 2; m.position.y = y; g.add(m); g.userData.m.push([m.material, c]); };
+  g.userData.m = []; lay(0.17, 0, 0xe8b66a); lay(0.06, 0.17, 0xfff4f4); lay(0.17, 0.23, 0xe8b66a); lay(0.09, 0.40, 0xf08fb8);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 12), new THREE.MeshStandardMaterial({ color: 0xd02838 })); b.position.set(0.22, 0.56, 0); g.add(b);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(0.62, 18, 14), new THREE.MeshBasicMaterial({ color: 0xffe070, transparent: true, opacity: 0.28, depthWrite: false })); h.position.y = 0.25; g.add(h); g.userData.halo = h;
+  scene.add(g); return g; }
 const props = {};
 function makeProp(kind) {
   const g = new THREE.Group(); scene.add(g);
@@ -406,6 +414,12 @@ window.renderAt = (t) => {
   if (mode === 'close' && n) { const P = person(B.focus || who[0]); const hp = new THREE.Vector3(); P.head.getWorldPosition(hp); c = hp.clone().addScaledVector(new THREE.Vector3(Math.sin(st.face), 0, Math.cos(st.face)), 4.2 - 0.8 * p); c.y += 0.3; lk = hp.clone(); lk.y += 0.3; }
   if (t === 0) { /* cover frame */ }
   camera.position.copy(c); camera.lookAt(lk);
+  const nc = B.slices || 0, ex = B.slices_extra !== false; while (sliceRow.length < nc) sliceRow.push(makeSlice());
+  camera.updateMatrixWorld();
+  sliceRow.forEach((q, i) => { const last = ex && i === nc - 1, u = last ? Math.max(0, lt - (B.slices_pop || 0)) : 1; q.visible = i < nc && (u > 0 || !B.slices_pop); if (!q.visible) return;
+    const gap = Math.min(0.62, 2.0 / nc), k = Math.min(0.62, gap * 0.95) * (last ? 1.15 : 1) * (last && B.slices_pop ? Math.min(1, u / 0.25) * (1 + 0.35 * Math.max(0, 1 - u / 0.5)) : 1);
+    q.position.set((i - (nc - 1) / 2) * gap - 0.02, 0.98 + Math.sin(tf * 2 + i * 0.8) * 0.035, -6).applyMatrix4(camera.matrixWorld); q.quaternion.copy(camera.quaternion); q.rotateX(0.35); q.rotateY(2.2 + Math.sin(tf + i) * 0.15); q.scale.setScalar(k);
+    q.userData.halo.visible = last; q.userData.m.forEach(([m, c]) => { m.color.set(last ? 0xffcf40 : c); m.emissive.set(last ? 0xffa820 : 0x000000); m.emissiveIntensity = last ? 0.45 : 0; }); });
   renderer.render(scene, camera);
   return bi;
 };

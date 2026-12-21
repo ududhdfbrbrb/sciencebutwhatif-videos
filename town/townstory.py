@@ -7,6 +7,7 @@ A beat whose text is "#MONDAY" (any word after #) shows a big day card ("ON" + w
 Scenes: lake, square, street, classroom, hallway, bedroom, jetty, kitchen.
 Characters (who): me, ivy, mum, dad, grandad, nan, mayor, teacher, kid, girl, man, woman.
 Props: cat, cake, letter, fish, clock, key, book, phone, ring, bike, moon, umbrella, glow, door, dog, gift (3D only; wrapped present, beat keys "gift_float": true rises, "gift_shake": true wobbles, "gift_carry": true + pose "carry" = walks to camera holding it; "warm": true lights people at night), snowman (3D only; beat key "snowman_turn": extra rotation in radians, "snowman_wave": true waves one arm), lights (3D only; Christmas lights, beat key "blink": blinks per second, 99 = solid white), star (3D only; fallen glowing star; beat key "star_fall": true drops it in; any beat can have "stars": n = ring of n stars on the ground).
+"slices": n (3D only; n cake slices float above the heads, the last glows gold; "slices_extra": false = no gold one, "slices_pop": seconds until the gold one pops in).
 3D version: town3d.py (same story.json, preferred). Writes video (no audio) and timing json (<out>.json: chunk start times, used for music hits).
 """
 import sys, json, math, re, subprocess, random
