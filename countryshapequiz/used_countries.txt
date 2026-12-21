@@ -232,3 +232,6 @@ md|MOLDOVA|One wine cellar here fills 55 km of tunnels
 gb|UNITED KINGDOM|Famous for fish and chips
 kh|CAMBODIA|Famous for fish amok
 cm|CAMEROON|Famous for ndolé
+nz|NEW ZEALAND|Home of the Hobbiton movie set
+cz|CZECHIA|Home of Charles Bridge
+sd|SUDAN|Home of the Pyramids of Meroe

@@ -202,3 +202,4 @@
 2026-12-21 10:25 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (goodbye = exactly one more time; video sent to DJ)
 2026-12-21 11:09 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (Genshin Impact; video sent to DJ)
 2026-12-21 12:20 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had octopus arms?; video sent to DJ)
+2026-12-21 13:22 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (landmark nz/cz/sd; video sent to DJ)
