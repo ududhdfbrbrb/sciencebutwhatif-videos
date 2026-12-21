@@ -238,3 +238,6 @@ sd|SUDAN|Home of the Pyramids of Meroe
 id|INDONESIA|#3: 9.3 million tonnes of bananas a year
 cn|CHINA|#2: 11.8 million tonnes of bananas a year
 in|INDIA|#1: 37.6 million tonnes of bananas a year
+fr|FRANCE|National animal: the Gallic rooster
+cu|CUBA|National bird: the tocororo
+dm|DOMINICA|National bird: the sisserou parrot
