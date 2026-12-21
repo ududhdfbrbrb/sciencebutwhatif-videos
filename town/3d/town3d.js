@@ -122,6 +122,12 @@ const bedroom = room(-280, 0, 0x2e3a6e, 0x4a3a33);
 box(3, 0.9, 5, 0x5c5ca0, -4, 0.45, -3.5, bedroom); box(3, 0.3, 1, 0xe8e8f0, -4, 1.05, -5.4, bedroom);
 const winM = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.6), new THREE.MeshBasicMaterial({ map: canvasTex(256, 208, (g) => { g.fillStyle = '#0d1840'; g.fillRect(0, 0, 256, 208); for (let i = 0; i < 40; i++) { g.fillStyle = '#fff'; g.fillRect(Math.random() * 256, Math.random() * 208, 2, 2); } g.fillStyle = '#f6f1cf'; g.beginPath(); g.arc(180, 60, 30, 0, 7); g.fill(); g.strokeStyle = '#5a4a3a'; g.lineWidth = 10; g.strokeRect(0, 0, 256, 208); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 208); g.moveTo(0, 104); g.lineTo(256, 104); g.stroke(); }) }));
 winM.position.set(2, 4, -6.84); bedroom.add(winM);
+// sunny version of the bedroom window (beat key "day": true turns the bedroom into daytime)
+const winD = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.6), new THREE.MeshBasicMaterial({ map: canvasTex(256, 208, (g) => { g.fillStyle = '#8ec9f5'; g.fillRect(0, 0, 256, 208); g.fillStyle = '#ffe9a0'; g.beginPath(); g.arc(186, 56, 42, 0, 7); g.fill(); g.fillStyle = '#ffd23c'; g.beginPath(); g.arc(186, 56, 30, 0, 7); g.fill(); g.strokeStyle = '#5a4a3a'; g.lineWidth = 10; g.strokeRect(0, 0, 256, 208); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 208); g.moveTo(0, 104); g.lineTo(256, 104); g.stroke(); }) }));
+winD.position.set(2, 4, -6.83); winD.visible = false; bedroom.add(winD);
+// big sun disc far behind the stage (beat key "sun": height above the ground in units; "sun_x": sideways; "sun_set": true sinks it and turns day into night)
+const sunDisc = new THREE.Group(); scene.add(sunDisc);
+[[9, 0xffd23c, 1], [11.5, 0xffe28a, 0.45], [15, 0xfff0bf, 0.25]].forEach(([q, c, o], i) => { const m = new THREE.Mesh(new THREE.CircleGeometry(q, 48), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, fog: false, depthWrite: false })); m.position.z = -i * 0.5; m.renderOrder = -i; sunDisc.add(m); });
 const hallway = room(-320, 0, 0xd8d8dc, 0x9a9a9e);
 for (const sx of [-6.8, 6.8]) for (let k = 0; k < 6; k++) box(0.4, 3.6, 1.1, 0x2e5f78, sx, 1.8, -5.5 + k * 1.2, hallway);
 
@@ -288,9 +294,13 @@ window.renderAt = (t) => {
   const B = STORY.beats[bi], bt = BEATS[bi]; const lt = t - bt.start, p = ease(Math.min(1, lt / Math.max(0.1, bt.end - bt.start)));
   const st = STAGES[B.scene] || STAGES.lake;
   // sky / light
-  const night = !!st.night || !!B.night;
+  const night = !B.day && (!!st.night || !!B.night); winM.visible = !B.day; winD.visible = !!B.day;
   scene.background = night ? NIGHT : DAY; scene.fog.color.copy(night ? NIGHT : new THREE.Color(0xbfe0f7));
   hemi.intensity = night ? 0.35 : 1.6; sun.intensity = night ? 0.25 : 2.8; sun.color.set(night ? 0x8090ff : 0xfff1d8);
+  if (B.sun_set) { const k = ease(Math.min(1, Math.max(0, (lt / (bt.end - bt.start) - 0.25) / 0.6))), kk = Math.sin(k * Math.PI), sky = DAY.clone().lerp(NIGHT, k).lerp(new THREE.Color(0xf08a4a), kk * 0.6);
+    scene.background = sky; scene.fog.color.copy(sky); hemi.intensity = 1.6 - 1.25 * k; sun.intensity = 2.8 - 2.55 * k; sun.color.set(0xfff1d8).lerp(new THREE.Color(0x8090ff), k); }
+  sunDisc.visible = B.sun != null; if (B.sun != null) { const fx = Math.sin(st.face), fz = Math.cos(st.face), sx = B.sun_x || 0, y = B.sun - (B.sun_set ? (B.sun + 16) * ease(Math.min(1, lt / (bt.end - bt.start) / 0.85)) : 0);
+    sunDisc.position.set(st.at[0] - fx * 130 + fz * sx, y, st.at[2] - fz * 130 - fx * sx); sunDisc.rotation.y = st.face; }
   const [ax, ay, az] = st.at; { const cb = new THREE.Vector3(...st.cam).sub(new THREE.Vector3(...st.look)).setY(0).normalize();
     sun.position.set(ax + cb.x * 30 + cb.z * 18, 55, az + cb.z * 30 - cb.x * 18); sun.target.position.set(ax, 0, az); }
   lamp.intensity = st.out ? 0 : (night ? 25 : 60); lamp.position.set(ax + 1, 6, az + 2);
@@ -354,6 +364,7 @@ window.renderAt = (t) => {
     } else if (pose === 'hug' && n === 2) {
       off *= 0.45; P.armL.rotation.set(-1.4, 0, 0.5); P.armR.rotation.set(-1.4, 0, -0.5);
     }
+    if (pose === 'hug' && n === 1) { const u = Math.min(1, (at - bt.start) / 0.8); P.armL.rotation.set(-1.4 * u, 0, 0.45 * u); P.armR.rotation.set(-1.4 * u, 0, -0.45 * u); rot += 0.55; } // hugging the empty air
     if (pose !== 'walk') rot += still ? 0 : Math.sin(at * 0.6 + i) * 0.05;
     P.g.position.set(ax + right.x * off + fwd0.x * dz, ay, az + right.z * off + fwd0.z * dz);
     P.g.rotation.y = rot;
