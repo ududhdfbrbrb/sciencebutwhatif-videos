@@ -206,3 +206,4 @@
 2026-12-21 14:28 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (every cake has one extra slice; video sent to DJ)
 2026-12-21 15:08 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (Pokemon GO; video sent to DJ)
 2026-12-21 16:19 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had kangaroo legs?; video sent to DJ)
+2026-12-21 17:24 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (ranking most bananas id/cn/in; video sent to DJ)

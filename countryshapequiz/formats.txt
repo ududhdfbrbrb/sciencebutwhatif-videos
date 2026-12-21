@@ -75,3 +75,4 @@
 2026-12-15 crazyfacts jm/zw/md
 2026-12-15 food gb/kh/cm
 2026-12-21 landmark nz/cz/sd
+2026-12-21 ranking most bananas grown (FAO 2024, Our World in Data)

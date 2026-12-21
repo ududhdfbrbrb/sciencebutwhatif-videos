@@ -235,3 +235,6 @@ cm|CAMEROON|Famous for ndolé
 nz|NEW ZEALAND|Home of the Hobbiton movie set
 cz|CZECHIA|Home of Charles Bridge
 sd|SUDAN|Home of the Pyramids of Meroe
+id|INDONESIA|#3: 9.3 million tonnes of bananas a year
+cn|CHINA|#2: 11.8 million tonnes of bananas a year
+in|INDIA|#1: 37.6 million tonnes of bananas a year
