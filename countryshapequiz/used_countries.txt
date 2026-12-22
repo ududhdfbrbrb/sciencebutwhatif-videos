@@ -247,3 +247,6 @@ mw|MALAWI|Landlocked, long and thin, beside a giant lake
 ru|RUSSIA|Capital: Moscow
 fi|FINLAND|Capital: Helsinki
 gh|GHANA|Capital: Accra
+br|BRAZIL|Named after a tree used to make red dye
+ve|VENEZUELA|Home of the world's tallest waterfall
+ki|KIRIBATI|The only country in all four hemispheres
