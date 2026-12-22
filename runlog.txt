@@ -224,3 +224,4 @@
 2026-12-22 18:29 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (every lost key turns into a bird; video sent to DJ)
 2026-12-22 19:08 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (Overwatch; video sent to DJ)
 2026-12-22 20:18 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had a turtle shell?; video sent to DJ)
+2026-12-22 21:37 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (food jp/pl/sk; video sent to DJ)
