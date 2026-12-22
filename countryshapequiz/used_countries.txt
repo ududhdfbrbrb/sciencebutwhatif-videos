@@ -244,3 +244,6 @@ dm|DOMINICA|National bird: the sisserou parrot
 es|SPAIN|Shares a peninsula with Portugal
 vn|VIETNAM|S-shaped country in Southeast Asia
 mw|MALAWI|Landlocked, long and thin, beside a giant lake
+ru|RUSSIA|Capital: Moscow
+fi|FINLAND|Capital: Helsinki
+gh|GHANA|Capital: Accra

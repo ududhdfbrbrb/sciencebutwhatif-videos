@@ -216,3 +216,4 @@
 2026-12-22 10:26 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (clocks run slow on your best day; video sent to DJ)
 2026-12-22 11:08 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (League of Legends; video sent to DJ)
 2026-12-22 12:18 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had an elephant trunk?; video sent to DJ)
+2026-12-22 13:16 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (capital ru/fi/gh; video sent to DJ)
