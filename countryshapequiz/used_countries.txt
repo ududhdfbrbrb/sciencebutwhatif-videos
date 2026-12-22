@@ -241,3 +241,6 @@ in|INDIA|#1: 37.6 million tonnes of bananas a year
 fr|FRANCE|National animal: the Gallic rooster
 cu|CUBA|National bird: the tocororo
 dm|DOMINICA|National bird: the sisserou parrot
+es|SPAIN|Shares a peninsula with Portugal
+vn|VIETNAM|S-shaped country in Southeast Asia
+mw|MALAWI|Landlocked, long and thin, beside a giant lake

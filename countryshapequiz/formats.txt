@@ -77,3 +77,4 @@
 2026-12-21 landmark nz/cz/sd
 2026-12-21 ranking most bananas grown (FAO 2024, Our World in Data)
 2026-12-21 animals fr/cu/dm
+2026-12-22 shape es/vn/mw
