@@ -81,3 +81,4 @@
 2026-12-22 capital ru/fi/gh
 2026-12-22 crazyfacts br/ve/ki
 2026-12-22 food jp/pl/sk
+2026-12-23 landmark eg/jo/mm

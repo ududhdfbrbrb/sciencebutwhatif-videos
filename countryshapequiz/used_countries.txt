@@ -253,3 +253,6 @@ ki|KIRIBATI|The only country in all four hemispheres
 jp|JAPAN|Famous for ramen
 pl|POLAND|Famous for pierogi
 sk|SLOVAKIA|Famous for bryndzové halušky
+eg|EGYPT|Home of the Great Pyramid of Giza
+jo|JORDAN|Home of Petra, a city carved into rock
+mm|MYANMAR|Home of the golden Shwedagon Pagoda
