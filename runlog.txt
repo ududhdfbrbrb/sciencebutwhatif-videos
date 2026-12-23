@@ -236,3 +236,4 @@
 2026-12-23 16:19 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had bird lungs?; video sent to DJ)
 2026-12-23 17:52 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (animals nl/kr/mn; video sent to DJ)
 2026-12-23 18:16 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (checked before rendering, no video made for 19:00)
+2026-12-23 19:06 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (checked before rendering, no video made for 20:00)
