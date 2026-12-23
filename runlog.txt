@@ -229,3 +229,4 @@
 2026-12-23 09:45 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (landmark eg/jo/mm; video sent to DJ)
 2026-12-23 10:27 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (whispered snowballs; video sent to DJ)
 2026-12-23 11:08 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (Mario Kart; video sent to DJ)
+2026-12-23 12:19 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had a cow's stomach?; video sent to DJ)
