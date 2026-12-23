@@ -256,3 +256,6 @@ sk|SLOVAKIA|Famous for bryndzové halušky
 eg|EGYPT|Home of the Great Pyramid of Giza
 jo|JORDAN|Home of Petra, a city carved into rock
 mm|MYANMAR|Home of the golden Shwedagon Pagoda
+ua|UKRAINE|#3: 21.4 million tonnes of potatoes
+in|INDIA|#2: 60.1 million tonnes of potatoes
+cn|CHINA|#1: 93.5 million tonnes of potatoes
