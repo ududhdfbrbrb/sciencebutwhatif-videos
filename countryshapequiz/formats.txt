@@ -83,3 +83,4 @@
 2026-12-22 food jp/pl/sk
 2026-12-23 landmark eg/jo/mm
 2026-12-23 ranking most potatoes grown (FAOSTAT 2023)
+2026-12-23 animals nl/kr/mn

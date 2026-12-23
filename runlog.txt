@@ -234,3 +234,4 @@
 2026-12-23 14:26 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (secret kindness bell; video sent to DJ)
 2026-12-23 15:08 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (Elden Ring; video sent to DJ)
 2026-12-23 16:19 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (What if you had bird lungs?; video sent to DJ)
+2026-12-23 17:52 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (animals nl/kr/mn; video sent to DJ)

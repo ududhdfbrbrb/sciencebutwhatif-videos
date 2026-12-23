@@ -259,3 +259,6 @@ mm|MYANMAR|Home of the golden Shwedagon Pagoda
 ua|UKRAINE|#3: 21.4 million tonnes of potatoes
 in|INDIA|#2: 60.1 million tonnes of potatoes
 cn|CHINA|#1: 93.5 million tonnes of potatoes
+nl|NETHERLANDS|National animal: the lion
+kr|SOUTH KOREA|National animal: the Siberian tiger
+mn|MONGOLIA|National animal: Przewalski's horse
