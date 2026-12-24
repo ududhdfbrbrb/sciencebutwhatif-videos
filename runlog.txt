@@ -252,3 +252,4 @@
 2026-12-24 17:06 country FAIL upload refused: iHatePosting free trial has ended, needs upgrade (checked before rendering, no video made for 18:00)
 2026-12-24 18:16 town FAIL upload refused: iHatePosting free trial has ended, needs upgrade (checked before rendering, no video made for 19:00)
 2026-12-24 19:06 gametips FAIL upload refused: iHatePosting free trial has ended, needs upgrade (checked before rendering, no video made for 20:00)
+2026-12-24 20:16 whatif FAIL upload refused: iHatePosting free trial has ended, needs upgrade (checked before rendering, no video made for 21:00)
